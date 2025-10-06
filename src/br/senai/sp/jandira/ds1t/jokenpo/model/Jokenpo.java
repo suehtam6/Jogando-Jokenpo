@@ -7,8 +7,8 @@ public class Jokenpo {
 
     int escolhaDoJogador;
     int escolhaDoComputador;
-    String resposta;
-    boolean continuar = true;
+    String respostaDoJogador;
+    String respostaDoComputador;
 
     Scanner leitor = new Scanner(System.in);
     Random random = new Random();
@@ -28,10 +28,31 @@ public class Jokenpo {
         escolhaDoJogador = leitor.nextInt();
         escolhaDoComputador = random.nextInt(3) + 1;
 
+        exibirPorExtenso();
+    }
+
+    public void exibirPorExtenso(){
+
+
+        if (escolhaDoJogador == 1) {
+            respostaDoJogador = "Pedra";
+        } else if (escolhaDoJogador == 2) {
+            respostaDoJogador = "Papel";
+        } else {
+            respostaDoJogador = "Tesoura";
+        }
+
+        if (escolhaDoComputador == 1) {
+            respostaDoComputador = "Pedra";
+        } else if (escolhaDoComputador == 2) {
+            respostaDoComputador = "Papel";
+        } else {
+            respostaDoComputador = "Tesoura";
+        }
 
         System.out.println("");
-        System.out.println("Você escolheu: " + escolhaDoJogador);
-        System.out.println("O computador escolheu: " + escolhaDoComputador);
+        System.out.println("Você escolheu: " + respostaDoJogador);
+        System.out.println("O computador escolheu: " + respostaDoComputador);
         System.out.println("");
 
         calcularResultadoDoJogo();
@@ -51,17 +72,6 @@ public class Jokenpo {
             System.out.println("*** V O C Ê   P E R D E U ***");
         }
 
-
-        System.out.println("");
-        System.out.println("Jogar Novamente (S/N)?");
-        resposta = leitor.next();
-        System.out.println("");
-
-
-        if (!resposta.equalsIgnoreCase("S")) {
-            continuar = false;
-            System.out.println("Até Logo!!");
-        }
 
     }
 
